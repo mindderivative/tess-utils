@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Linux only for now; Windows and macOS are paused until tre and the UI frameworks are stable and
+  mature. The package classifier says Linux. CI and releases already ran on Linux only.
+
 ## 0.2.2
 
 Additive: every colour and image call that worked in 0.2.1 still works, with the two exceptions named

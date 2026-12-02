@@ -8,6 +8,8 @@ that form here, once.
 
 Import name `tess_utils`. Python 3.14 or later. MIT.
 
+Linux only for now; Windows and macOS are paused until tre and the UI frameworks are stable and mature.
+
 ```python
 from tess_utils import expand_radius, expand_sides, parse_color, to_tre_order, to_tre_word
 

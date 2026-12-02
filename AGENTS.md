@@ -5,6 +5,7 @@
 * Adding a function (`README.md`, "What belongs here"): used by at least two projects, a few lines of our own code (ADR-0019), no Tesserae imports, no dependency, no UI or schema meaning, has tests. Schema, typing and UI meaning stay in the consumers.
 * Imports: stdlib only; Pillow only inside `decode_image` (`tests/test_no_imports.py` enforces). Never import `tess_re`, `tess_el`, `tess_dl`, `tess_ui`, `tess_shell`.
 * Source and mypyc `.so` must behave alike: public functions take `object` and validate; a wrong type is a `ValueError`, never a `TypeError`. `uv run python tools/build_so.py --test` runs the suite against the compiled file.
+* Platforms: Linux only for now; Windows and macOS are paused until tre and the UI frameworks are stable and mature. CI and releases run on Linux only.
 * Decided: Python `>=3.14`, hatchling, `src/` layout, no runtime dependencies (Pillow is the optional extra `image`).
 * Versioning while 0.2.x: a change takes the next patch number; a released version is never reused.
 * A result-changing change reaches every consumer (they vendor a tagged copy): say so in `CHANGELOG.md`.

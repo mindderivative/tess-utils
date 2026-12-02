@@ -14,7 +14,7 @@ authors = [{ name = "Mind Derivative" }]
 dependencies = []
 classifiers = [
     "Development Status :: 3 - Alpha",
-    "Operating System :: OS Independent",
+    "Operating System :: POSIX :: Linux",
     "Programming Language :: Python :: 3 :: Only",
     "Programming Language :: Python :: 3.14",
     "Typing :: Typed",
