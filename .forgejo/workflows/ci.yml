@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # pyproject says only-system; managed lets uv install Python 3.14 itself.
+  UV_PYTHON_PREFERENCE: managed
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  ci:
+    name: Test, lint, package, compile, docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Install uv and Python 3.14
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/uv" python install 3.14
+      - run: uv sync --locked
+      - name: Tests
+        run: uv run pytest -q
+      - name: Lint and types
+        run: |
+          uv run ruff check src tests tools
+          uv run ruff format --check src tests tools
+          uv run mypy
+      - name: Wheel imports in a clean environment
+        run: |
+          uv build --out-dir dist
+          uv venv --python 3.14 /tmp/smoke
+          uv pip install --python /tmp/smoke/bin/python dist/*.whl
+          cd /tmp && /tmp/smoke/bin/python -I -c "
+          import sys, importlib.metadata as m, tess_utils
+          assert m.version('tesserae-utils') == tess_utils.__version__
+          bad = [n for n in sys.modules if n.split('.')[0] in ('PIL', 'tess_re', 'tess_el', 'tess_dl', 'tess_ui', 'tess_shell')]
+          assert not bad, bad"
+      - name: Compiled single file (mypyc) passes the suite
+        run: uv run python tools/build_so.py --test
+      - name: Docs build (warnings are errors)
+        env:
+          NO_MKDOCS_2_WARNING: "1"
+        run: |
+          uv venv /tmp/docs
+          uv pip install --python /tmp/docs/bin/python "mkdocs>=1.6,<2" "mkdocs-material>=9.5"
+          /tmp/docs/bin/mkdocs build --strict
