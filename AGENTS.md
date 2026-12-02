@@ -1,5 +1,10 @@
 # Standing Instructions
 
+## Where work lives (Forgejo)
+* Forgejo (http://192.168.4.202:3000, repo `phil/<repo>`) is the working repo: push branches, open and merge pull requests, and file and comment on issues there. Use `fj` (token already configured; `fj -H http://192.168.4.202:3000 ...`), not `gh`, for pull requests and issues: `fj pr create "Title" --base main --head BRANCH --repo phil/<repo>`, `fj pr status phil/<repo>#N`, `fj pr merge phil/<repo>#N --method squash --delete`, `fj issue create`, `fj actions tasks --repo phil/<repo>`.
+* The GitHub repo is a one-way push mirror of Forgejo (public face, PyPI and Pages publishing). Never push to GitHub or open GitHub pull requests or issues: the next mirror sync overwrites or deletes anything there. Where a rule below says `gh` for pull requests or issues, use `fj` on Forgejo instead.
+* CI is Forgejo Actions (`.forgejo/workflows/`), Linux only. GitHub Projects boards are unchanged by this move.
+
 ## Project
 * tess-utils: shared converters for the Tesserae projects (value forms a TDL file writes -> the one form tre takes; ADR-0017, ADR-0018 in the design vault). Import `tess_utils`; PyPI name `tesserae-utils`; repo `mindderivative/tess-utils` (public, MIT). Version lives in `src/tess_utils/__init__.py`.
 * Adding a function (`README.md`, "What belongs here"): used by at least two projects, a few lines of our own code (ADR-0019), no Tesserae imports, no dependency, no UI or schema meaning, has tests. Schema, typing and UI meaning stay in the consumers.
