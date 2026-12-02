@@ -3,7 +3,7 @@
 ## Where work lives (Forgejo)
 * Forgejo (http://192.168.4.202:3000, repo `phil/<repo>`) is the working repo: push branches, open and merge pull requests, and file and comment on issues there. Use `fj` (token already configured; `fj -H http://192.168.4.202:3000 ...`), not `gh`, for pull requests and issues: `fj pr create "Title" --base main --head BRANCH --repo phil/<repo>`, `fj pr status phil/<repo>#N`, `fj pr merge phil/<repo>#N --method squash --delete`, `fj issue create`, `fj actions tasks --repo phil/<repo>`.
 * The GitHub repo is a one-way push mirror of Forgejo (public face, PyPI and Pages publishing). Never push to GitHub or open GitHub pull requests or issues: the next mirror sync overwrites or deletes anything there. Where a rule below says `gh` for pull requests or issues, use `fj` on Forgejo instead.
-* CI is Forgejo Actions (`.forgejo/workflows/`), Linux only. GitHub Projects boards are unchanged by this move.
+* CI is Forgejo Actions (`.forgejo/workflows/`), Linux only. GitHub only runs the release and docs workflows; CI is Forgejo. A tag is created only after Forgejo CI is green on that commit. GitHub Projects boards are unchanged by this move.
 
 ## Project
 * tess-utils: shared converters for the Tesserae projects (value forms a TDL file writes -> the one form tre takes; ADR-0017, ADR-0018 in the design vault). Import `tess_utils`; PyPI name `tesserae-utils`; repo `mindderivative/tess-utils` (public, MIT). Version lives in `src/tess_utils/__init__.py`.
@@ -26,7 +26,7 @@
 * venv: `~/Projects/pyDev/pyEnvs/tess-utils` (Python 3.14, uv, no pip). Refresh: `UV_PROJECT_ENVIRONMENT=~/Projects/pyDev/pyEnvs/tess-utils uv sync --group docs`. Keep `python-preference = "only-system"`.
 * Run from that venv's `bin/` (or `uv run` with the variable above), whole, before calling work done: `pytest -q`, `ruff check src tests tools`, `ruff format --check src tests tools` (Python only, never Markdown), `mypy` (strict, `src`).
 * Docs: `mkdocs build --strict`. `docs/changelog.md` is generated: after editing `CHANGELOG.md` run `python3 tools/sync_changelog.py` (CI fails on `--check`).
-* CI/CD in `.github/workflows/` (`ci.yml`, `docs.yml`, `release.yml`, `dependabot.yml`): pin actions by SHA; check edits with `actionlint .github/workflows/*.yml` and `~/.claude/skills/gh-cicd/scripts/check-pins.sh .github/workflows`.
+* CI/CD in `.github/workflows/` (`docs.yml`, `release.yml` only; CI lives in `.forgejo/workflows/`): pin actions by SHA; check edits with `actionlint .github/workflows/*.yml` and `~/.claude/skills/gh-cicd/scripts/check-pins.sh .github/workflows`.
 
 ## Tools and hooks
 * Session start: run `tools/status.sh`, then read the memory entity for this project.

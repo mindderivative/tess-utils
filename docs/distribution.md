@@ -35,7 +35,7 @@ compiled file; the package's public names are.
 
 ## Automation
 
-`ci.yml` runs on every push to `main` and every pull request: the tests, lint and types, the wheel
+Forgejo CI (`.forgejo/workflows/ci.yml`) runs on every push to `main` and every pull request: the tests, lint and types, the wheel
 in a clean environment, the compiled build with the suite run against it, and the docs build.
 `release.yml` runs on a `vX.Y.Z` tag: the same checks, then the wheel and sdist go to PyPI (after
 the `pypi` environment's approval) and a GitHub release carries the wheel, the sdist and the
