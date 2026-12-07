@@ -1,0 +1,61 @@
+name: Workflow lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash -eo pipefail {0}
+
+jobs:
+  lint-workflows:
+    name: Workflow files are valid YAML
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Parse every workflow and check jobs
+        run: |
+          if ! python3 -c 'import yaml' 2>/dev/null; then
+            apt-get update -qq
+            apt-get install -y -qq python3-yaml
+          fi
+          python3 - <<'PY'
+          import glob, sys, yaml
+          files = sorted(glob.glob(".forgejo/workflows/*.yml") + glob.glob(".github/workflows/*.yml"))
+          errors = []
+          for f in files:
+              try:
+                  doc = yaml.safe_load(open(f))
+              except yaml.YAMLError as e:
+                  errors.append(f"{f}: {e}")
+                  continue
+              jobs = (doc or {}).get("jobs")
+              if not isinstance(jobs, dict) or not jobs:
+                  errors.append(f"{f}: no jobs")
+                  continue
+              for name, job in jobs.items():
+                  if not isinstance(job, dict):
+                      errors.append(f"{f}: job {name} is not a mapping")
+                      continue
+                  if "runs-on" not in job and "uses" not in job:
+                      errors.append(f"{f}: job {name} has no runs-on")
+                  needs = job.get("needs", [])
+                  for n in [needs] if isinstance(needs, str) else needs:
+                      if n not in jobs:
+                          errors.append(f"{f}: job {name} needs unknown job {n}")
+          print(f"checked {len(files)} workflow files")
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          PY
