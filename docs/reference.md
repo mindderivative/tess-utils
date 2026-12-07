@@ -1,8 +1,8 @@
 # Reference
 
 Every public name of `tess_utils`, as `tess_utils.__all__` lists them. The text is taken from the
-functions' docstrings: change both together. Every failure is a `ValueError`, in the source and in
-the compiled file, because the parameters are typed `object` and validated (a compiled build would
+functions' docstrings: change both together. Every failure is a `ValueError` (except an image file that cannot be read or decoded, an
+`OSError`), in the source and in the compiled file, because the parameters are typed `object` and validated (a compiled build would
 otherwise raise `TypeError` for a wrongly typed argument).
 
 ## Color
@@ -89,3 +89,38 @@ neither text nor a path object, or a bad `max_side`, is a `ValueError`.
 
 Pillow is imported inside the functions, so `import tess_utils` never loads it. It is not in the
 compiled file: the caller installs it (`Pillow>=11`, the extra `image` of the source package).
+
+## Examples
+
+These examples are run by the test suite (`tests/test_reference_examples.py`).
+
+```pycon
+>>> from tess_utils import expand_radius, expand_sides, parse_color, to_tre_order, to_tre_word
+>>> parse_color("#f80")
+(255, 136, 0, 255)
+>>> parse_color("rebeccapurple")
+(102, 51, 153, 255)
+>>> parse_color("rgb(1 2 3 / 0.5)")
+(1, 2, 3, 128)
+>>> parse_color("hsl(120 100% 50%)")
+(0, 255, 0, 255)
+>>> parse_color("transparent")
+(0, 0, 0, 0)
+>>> expand_sides(8)
+(8.0, 8.0, 8.0, 8.0)
+>>> expand_sides({"Top": 4, "left": 2})
+(2.0, 4.0, 0.0, 0.0)
+>>> to_tre_order((1.0, 2.0, 3.0, 4.0))
+(2.0, 3.0, 4.0, 1.0)
+>>> expand_radius([0, 0, 8, 8])
+(0.0, 0.0, 8.0, 8.0)
+>>> to_tre_word("SPACE_BETWEEN")
+'space_between'
+>>> expand_radius(-1)
+Traceback (most recent call last):
+ValueError: a radius cannot be negative: -1
+>>> expand_sides([1, 2])
+Traceback (most recent call last):
+ValueError: a list of sides has four numbers (left, top, right, bottom), not 2
+
+```
