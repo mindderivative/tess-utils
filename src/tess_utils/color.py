@@ -1,6 +1,6 @@
-"""Colour: the written forms of TDL and CSS to tre's ``(r, g, b, a)`` of 0 to 255 integers.
+"""Color: the written forms of TDL and CSS to tre's ``(r, g, b, a)`` of 0 to 255 integers.
 
-The reading follows ``tess_re`` (tre's own colour reading) so the Tesserae projects agree on every
+The reading follows ``tess_re`` (tre's own color reading) so the Tesserae projects agree on every
 string: the same forms, the same clipping and rounding, and the same error wording. ``tess_re``
 itself is not imported.
 """
@@ -22,11 +22,11 @@ _HEX_DIGITS = frozenset("0123456789abcdefABCDEF")
 
 
 def parse_color(text: object) -> Color:
-    """Read a colour written the way TDL and CSS write one; return tre's ``(r, g, b, a)``, each an
+    """Read a color written the way TDL and CSS write one; return tre's ``(r, g, b, a)``, each an
     integer 0 to 255.
 
     - Hex: ``#RGB``, ``#RGBA`` (each digit doubled), ``#RRGGBB``, ``#RRGGBBAA`` (alpha last).
-    - A CSS colour name (``red``, ``RebeccaPurple``; the 148 of CSS Color 4, case-insensitive) or
+    - A CSS color name (``red``, ``RebeccaPurple``; the 148 of CSS Color 4, case-insensitive) or
       ``transparent``.
     - ``rgb()``, ``rgba()``, ``hsl()``, ``hsla()`` in CSS Color 4 syntax: spaces or commas, alpha
       as a fourth value or after a slash (``rgb(1 2 3 / 0.5)``), channels as numbers 0 to 255 or
@@ -46,7 +46,7 @@ def parse_color(text: object) -> Color:
     a wrongly typed argument, and the source and the compiled file must behave alike.
     """
     if not isinstance(text, str):
-        raise ValueError(f"a colour is written as text, not {type(text).__name__}")
+        raise ValueError(f"a color is written as text, not {type(text).__name__}")
     written = text.strip()
     if written.lower() == "transparent":
         return (0, 0, 0, 0)

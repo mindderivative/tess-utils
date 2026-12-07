@@ -1,7 +1,7 @@
 """Image files and bytes to the pixels tre's ``image`` node takes (RGBA8).
 
 Pillow is imported inside :func:`decode_image` and :func:`decode_image_file`, never at module import
-time, so a consumer that only needs colours never loads it. Pillow is not part of the compiled
+time, so a consumer that only needs colors never loads it. Pillow is not part of the compiled
 release either: it is a normal runtime dependency of whoever calls the functions (the ``image``
 extra).
 """
@@ -23,7 +23,7 @@ def decode_image(data: object, max_side: object = 4096) -> tuple[int, int, bytes
 
     - An animated GIF or WebP gives its first frame only.
     - EXIF orientation is applied (``ImageOps.exif_transpose``), so a rotated JPEG is upright.
-    - Palette, greyscale, CMYK and 16-bit images are converted to RGBA; a palette transparency is
+    - Palette, grayscale, CMYK and 16-bit images are converted to RGBA; a palette transparency is
       kept as alpha.
     - The header size is read first: a width or height over ``max_side`` (default 4096) is a
       ``ValueError`` before any pixel is decoded, and Pillow's decompression-bomb warning is turned

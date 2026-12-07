@@ -3,7 +3,7 @@
 Shared converters for the Tesserae projects (`tess-shell`, Tesserae UI). It is on PyPI as
 `tesserae-utils` (the repository is `tess-utils`), and its converters have no dependencies (only
 `decode_image` needs Pillow, see below): tre stays a rendering engine with one entry form, and
-the forms a TDL file writes (colours, four-sided values, corner radii, enum words) are turned into
+the forms a TDL file writes (colors, four-sided values, corner radii, enum words) are turned into
 that form here, once.
 
 Import name `tess_utils`. Python 3.14 or later. MIT.
@@ -21,8 +21,8 @@ expand_radius([0, 0, 8, 8])              # (0.0, 0.0, 8.0, 8.0)
 to_tre_word("SPACE_BETWEEN")             # "space_between"
 ```
 
-`parse_color` reads the colour the way `tess_re` does, so the Tesserae projects agree on every
-string: hex (`#RGB`, `#RGBA`, `#RRGGBB`, `#RRGGBBAA`), the 148 CSS colour names and `transparent`,
+`parse_color` reads the color the way `tess_re` does, so the Tesserae projects agree on every
+string: hex (`#RGB`, `#RGBA`, `#RRGGBB`, `#RRGGBBAA`), the 148 CSS color names and `transparent`,
 `rgb()`/`rgba()`/`hsl()`/`hsla()` in CSS Color 4 syntax (comma or space, alpha after a slash,
 percentages, out-of-range values clipped), and the wide-gamut functions `color()`, `lab()`, `lch()`,
 `oklab()`, `oklch()` and `hwb()`, clipped into sRGB. Errors use `tess_re`'s wording.

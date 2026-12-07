@@ -1,12 +1,12 @@
 """CSS Color 4's wide-gamut functions, ``color()``, ``lab()``, ``lch()``, ``oklab()``, ``oklch()``
 and ``hwb()``, read the way ``tess_re`` reads them, to 8-bit sRGB.
 
-``tess_re`` reads a colour string with the Rust ``color`` crate
+``tess_re`` reads a color string with the Rust ``color`` crate
 (``parse_color(raw).to_alpha_color::<Srgb>()``, stored as 8-bit RGBA, each channel clipped into
 range). This is that path in Python: the same grammar (comments, ``none``, angle units,
 percentages), the same constants, and ``f32`` arithmetic with each step rounded to ``f32`` as the
 crate's is, so the bytes match. It was written in tess-ui (``_wide_gamut.py``) and is carried here
-unchanged in behaviour. :func:`tess_utils.parse_color` calls :func:`parse_wide_gamut`.
+unchanged in behavior. :func:`tess_utils.parse_color` calls :func:`parse_wide_gamut`.
 """
 
 from __future__ import annotations

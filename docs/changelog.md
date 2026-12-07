@@ -8,6 +8,9 @@ The changelog is `CHANGELOG.md` in the repository root; this page is a copy kept
 
 - Linux only for now; Windows and macOS are paused until tre and the UI frameworks are stable and
   mature. The package classifier says Linux. CI and releases already ran on Linux only.
+- US spelling in docs, docstrings and comments (color, behavior, grayscale); one error text changes: a
+  non-text value for `parse_color` now says "a color is written as text". A new test keeps British
+  spellings out. Older entries below keep their original wording.
 - `expand_radius` and `expand_sides` raised `OverflowError` for an integer too large for a float (such
   as `10**400`); it is now the documented `ValueError`. New test `tests/test_wrong_input.py` feeds odd
   values to every converter and accepts only a result or a `ValueError`.

@@ -1,4 +1,4 @@
-"""The 148 CSS colour names (CSS Color 4) as packed ``0xRRGGBB`` values, lower case.
+"""The 148 CSS color names (CSS Color 4) as packed ``0xRRGGBB`` values, lower case.
 
 A table of our own so :func:`tess_utils.parse_color` needs no dependency for names (the values are
 the CSS ones, the same Pillow's ``ImageColor`` has). ``transparent`` is handled by the parser.

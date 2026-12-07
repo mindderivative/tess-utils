@@ -5,16 +5,16 @@ functions' docstrings: change both together. Every failure is a `ValueError`, in
 the compiled file, because the parameters are typed `object` and validated (a compiled build would
 otherwise raise `TypeError` for a wrongly typed argument).
 
-## Colour
+## Color
 
 `parse_color(text) -> (r, g, b, a)`
 
-Reads a colour the way `tess_re` does, so every Tesserae project gives the same bytes for the same
+Reads a color the way `tess_re` does, so every Tesserae project gives the same bytes for the same
 string, and returns tre's `(r, g, b, a)`, each an integer 0 to 255. Whitespace around the text is
 ignored.
 
 - Hex: `#RGB`, `#RGBA` (each digit doubled), `#RRGGBB`, `#RRGGBBAA` (alpha last).
-- A CSS colour name (the 148 of CSS Color 4, any case: `red`, `RebeccaPurple`) or `transparent`.
+- A CSS color name (the 148 of CSS Color 4, any case: `red`, `RebeccaPurple`) or `transparent`.
 - `rgb()`, `rgba()`, `hsl()`, `hsla()` in CSS Color 4 syntax: spaces or commas, alpha as a fourth
   value or after a slash (`rgb(1 2 3 / 0.5)`), channels as numbers 0 to 255 or percentages, alpha
   0.0 to 1.0 or a percentage, hue in degrees with an optional `deg`. A value out of range is
@@ -22,12 +22,12 @@ ignored.
 - `color(display-p3 ...)` and the other `color()` spaces (`srgb`, `srgb-linear`, `display-p3`,
   `a98-rgb`, `prophoto-rgb`, `rec2020`, `xyz`, `xyz-d50`, `xyz-d65`), `lab()`, `lch()`, `oklab()`,
   `oklch()` and `hwb()`, clipped into sRGB. They are computed in `f32` step for step as `tess_re`'s
-  colour crate does, so the bytes match.
+  color crate does, so the bytes match.
 
 An alpha of 0.0 to 1.0 becomes 0 to 255 by rounding half up, as `tess_re` does (`0.3` is 77, not
 76).
 
-A colour it cannot read is a `ValueError` worded as `tess_re` words it: `wrong number of hex
+A color it cannot read is a `ValueError` worded as `tess_re` words it: `wrong number of hex
 digits`, `unknown color identifier`, and `invalid color '<text>'` for the rest (the wide-gamut
 forms add the reason after a colon, such as `unknown color space`). A value that is not text is a
 `ValueError` too.
@@ -69,7 +69,7 @@ Decodes the bytes of a PNG, JPEG, GIF or WebP image. `rgba` is straight-alpha RG
 
 - An animated GIF or WebP gives its first frame only.
 - EXIF orientation is applied, so a rotated JPEG is upright.
-- Palette, greyscale, CMYK and 16-bit images are converted to RGBA; a palette transparency is kept
+- Palette, grayscale, CMYK and 16-bit images are converted to RGBA; a palette transparency is kept
   as alpha.
 - The header size is read first: a width or height over `max_side` is an error before any pixel is
   decoded. Pillow's decompression-bomb warning is turned into an error for the call only, and

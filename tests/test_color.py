@@ -45,7 +45,7 @@ def test_the_forms_of_0_2_1_still_read_the_same(written: str, expected: tuple[in
         ("aliceblue", (240, 248, 255, 255)),
     ],
 )
-def test_css_colour_names_are_read_ignoring_case(written: str, expected: tuple[int, ...]) -> None:
+def test_css_color_names_are_read_ignoring_case(written: str, expected: tuple[int, ...]) -> None:
     assert parse_color(written) == expected
 
 
@@ -85,7 +85,7 @@ def test_out_of_range_values_are_clipped_as_css_does(
 
 @pytest.mark.parametrize("alpha", [0.3, 0.7])
 def test_alpha_rounds_half_up_as_tess_re_does(alpha: float) -> None:
-    # 0.3 * 255 and 0.7 * 255 are exactly x.5; Python's round() would go to the even neighbour
+    # 0.3 * 255 and 0.7 * 255 are exactly x.5; Python's round() would go to the even neighbor
     assert parse_color(f"rgba(0 0 0 {alpha})")[3] == int(alpha * 255 + 0.5)
     assert parse_color(f"rgba(0 0 0 {alpha})")[3] in (77, 179)
 
@@ -141,7 +141,7 @@ def test_wide_gamut_functions_are_clipped_into_srgb(
         ("hwb(0 0% 0%", "expected closing parenthesis"),
     ],
 )
-def test_a_bad_colour_raises_with_tess_res_wording(written: str, message: str) -> None:
+def test_a_bad_color_raises_with_tess_res_wording(written: str, message: str) -> None:
     with pytest.raises(ValueError) as exc:
         parse_color(written)
     assert message in str(exc.value)

@@ -1,7 +1,7 @@
 # tess-utils
 
 Shared converters for the Tesserae projects (`tess-shell`, Tesserae UI). tre, the rendering engine,
-takes one standard form for each kind of value, and the forms a TDL file writes (colours,
+takes one standard form for each kind of value, and the forms a TDL file writes (colors,
 four-sided values, corner radii, enum words, image files) are turned into that form here, once,
 so no consumer repeats the conversion.
 

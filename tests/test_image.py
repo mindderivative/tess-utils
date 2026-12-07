@@ -111,7 +111,7 @@ def test_exif_orientation_six_is_applied() -> None:
     assert _px(rgba, w, 2, 6)[2] > 200
 
 
-def test_greyscale_and_16_bit_and_cmyk() -> None:
+def test_grayscale_and_16_bit_and_cmyk() -> None:
     w, _h, rgba = decode_image(_save(Image.new("L", (2, 2), 100), "PNG"))
     assert _px(rgba, w, 0, 0) == (100, 100, 100, 255)
     w, _h, rgba = decode_image(_save(Image.new("I;16", (2, 2), 256 * 100), "PNG"))
@@ -154,7 +154,7 @@ def test_unidentifiable_bytes_say_what_is_accepted() -> None:
 
 
 def test_over_max_side_fails_before_decoding() -> None:
-    # 4097x1 greyscale compresses to a tiny file; the header is enough to refuse it
+    # 4097x1 grayscale compresses to a tiny file; the header is enough to refuse it
     data = _save(Image.new("L", (4097, 1)), "PNG")
     with pytest.raises(ValueError, match=r"4097x1.*limit of 4096"):
         decode_image(data)
