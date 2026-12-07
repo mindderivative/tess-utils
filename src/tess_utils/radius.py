@@ -11,11 +11,15 @@ Radii = tuple[float, float, float, float]
 def _radius(value: object) -> float:
     if isinstance(value, bool) or not isinstance(value, int | float):
         raise ValueError(f"a radius is a number, not {value!r}")
-    if not math.isfinite(value):
+    try:
+        number = float(value)
+    except OverflowError:
+        raise ValueError("a radius is not finite: too large to read") from None
+    if not math.isfinite(number):
         raise ValueError(f"a radius is not finite: {value!r}")
-    if value < 0:
+    if number < 0:
         raise ValueError(f"a radius cannot be negative: {value!r}")
-    return float(value)
+    return number
 
 
 def expand_radius(value: object) -> Radii:

@@ -13,9 +13,13 @@ _NAMES = ("left", "top", "right", "bottom")
 def _number(value: object, what: str) -> float:
     if isinstance(value, bool) or not isinstance(value, int | float):
         raise ValueError(f"{what} is a number, not {value!r}")
-    if not math.isfinite(value):
+    try:
+        number = float(value)
+    except OverflowError:
+        raise ValueError(f"{what} is not finite: too large to read") from None
+    if not math.isfinite(number):
         raise ValueError(f"{what} is not finite: {value!r}")
-    return float(value)
+    return number
 
 
 def expand_sides(value: object) -> Sides:

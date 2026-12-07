@@ -4,6 +4,9 @@
 
 - Linux only for now; Windows and macOS are paused until tre and the UI frameworks are stable and
   mature. The package classifier says Linux. CI and releases already ran on Linux only.
+- `expand_radius` and `expand_sides` raised `OverflowError` for an integer too large for a float (such
+  as `10**400`); it is now the documented `ValueError`. New test `tests/test_wrong_input.py` feeds odd
+  values to every converter and accepts only a result or a `ValueError`.
 
 ## 0.2.2
 
