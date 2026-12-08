@@ -1,0 +1,61 @@
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash -eo pipefail {0}
+
+jobs:
+  publish:
+    name: Publish the docs site
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Build the site
+        env:
+          NO_MKDOCS_2_WARNING: "1"
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          export PATH="$HOME/.local/bin:$PATH"
+          # Outside the checkout, so uv does not apply the project's requires-python (>=3.14).
+          (cd /tmp && uv venv docs && uv pip install --python /tmp/docs/bin/python "mkdocs>=1.6,<2" "mkdocs-material>=9.5")
+          /tmp/docs/bin/mkdocs build --strict -f mkdocs-pages.yml -d _site
+          if grep -rl "mindderivative.github.io" _site; then
+            echo "the site links to the GitHub Pages host"
+            exit 1
+          fi
+          if grep -rlE "fonts\.(googleapis|gstatic)\.com" _site; then
+            echo "the site loads fonts from an external host"
+            exit 1
+          fi
+      - name: Get git-pages-cli (pinned release)
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          curl -fsSL -o "$HOME/.local/bin/git-pages-cli" https://codeberg.org/git-pages/git-pages-cli/releases/download/v1.13.2/git-pages-cli.linux-amd64
+          echo "549b131635da3eb10c1779ffbfb2a6c473d7b4c0309a424a696bc3136fb220f3  $HOME/.local/bin/git-pages-cli" | sha256sum -c -
+          chmod +x "$HOME/.local/bin/git-pages-cli"
+      - name: Publish the main branch
+        if: ${{ forgejo.event_name == 'push' }}
+        env:
+          GIT_PAGES_TOKEN: ${{ forgejo.token }}
+        run: |
+          "$HOME/.local/bin/git-pages-cli" "http://phil.pages.home.arpa/${{ forgejo.event.repository.name }}/" --upload-dir _site --strict --comment "${{ forgejo.sha }}"
+      - name: Publish a pull request preview (expires)
+        if: ${{ forgejo.event_name == 'pull_request' }}
+        env:
+          GIT_PAGES_TOKEN: ${{ forgejo.token }}
+        run: |
+          "$HOME/.local/bin/git-pages-cli" "http://phil.preview.pages.home.arpa/${{ forgejo.event.repository.name }}@${{ forgejo.event.number }}/" --upload-dir _site --strict --expires 7 --comment "${{ forgejo.sha }}"

@@ -1,0 +1,5 @@
+# The same site, published on the local git-pages server (see .forgejo/workflows/pages.yml).
+INHERIT: mkdocs.yml
+site_url: http://phil.pages.home.arpa/tess-utils/
+theme:
+  font: false
