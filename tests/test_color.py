@@ -150,3 +150,39 @@ def test_a_bad_color_raises_with_tess_res_wording(written: str, message: str) ->
 def test_a_non_string_is_refused() -> None:
     with pytest.raises(ValueError, match="written as text"):
         parse_color(0xFFFFFF)
+
+
+@pytest.mark.parametrize(
+    ("written", "expected"),
+    [
+        ("hsl(-120 100% 50%)", (0, 0, 255, 255)),  # the hue wraps both ways
+        ("hsl(480 100% 50%)", (0, 255, 0, 255)),
+        ("hsl(240deg 100% 50%)", (0, 0, 255, 255)),
+        ("hwb(0 0% 0%)", (255, 0, 0, 255)),
+        ("hwb(0 100% 100%)", (128, 128, 128, 255)),  # whiteness + blackness over 100% normalizes
+        ("lab(100 0 0)", (255, 255, 255, 255)),
+        ("lab(50 0 0)", (119, 119, 119, 255)),
+        ("oklch(1 0 0)", (255, 255, 255, 255)),
+        ("oklch(0 0 0)", (0, 0, 0, 255)),
+        ("oklab(0.628 0.2249 0.1258)", (255, 0, 0, 255)),  # sRGB red in Oklab
+        ("color(srgb 1 0.5 0)", (255, 128, 0, 255)),
+        ("rgb(1.5 2.5 3.5)", (2, 3, 4, 255)),  # channels round half up
+        ("rgb(100% 0% 0%)", (255, 0, 0, 255)),
+        ("rgba(0,0,0,50%)", (0, 0, 0, 128)),
+        ("hsl(120, 100%, 50%, 0.5)", (0, 255, 0, 128)),  # hsl takes a fourth value as alpha
+        ("\tRED\n", (255, 0, 0, 255)),
+    ],
+)
+def test_reference_values_and_edges_of_the_css_forms(
+    written: str, expected: tuple[int, ...]
+) -> None:
+    assert parse_color(written) == expected
+
+
+@pytest.mark.parametrize(
+    "written",
+    ["rgb(1,2,3,)", "rgb(1 2)", "rgb(1 2 3 4 5)", "rgb(", "calc(1)", "", "#12", "#1234567"],
+)
+def test_malformed_forms_are_a_value_error(written: str) -> None:
+    with pytest.raises(ValueError):
+        parse_color(written)
