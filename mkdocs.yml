@@ -46,4 +46,5 @@ nav:
   - Home: index.md
   - Reference: reference.md
   - Distribution: distribution.md
+  - Local installation: local-install.md
   - Changelog: changelog.md

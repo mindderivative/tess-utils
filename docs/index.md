@@ -17,6 +17,11 @@ expand_radius([0, 0, 8, 8])              # (0.0, 0.0, 8.0, 8.0)
 to_tre_word("SPACE_BETWEEN")             # "space_between"
 ```
 
+## Install
+
+`pip install tesserae-utils` (or `tesserae-utils[image]` for the image functions). The latest dev
+builds and releases on the local Forgejo: [Local installation](local-install.md).
+
 ## What belongs here
 
 A function is added when at least two projects use it, it is a few lines of our own code (a mapped
