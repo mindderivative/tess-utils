@@ -31,11 +31,12 @@ Python 3.14.10.
 
    Replace `YOUR_USER` and `YOUR_TOKEN`. Never put the token in a page, a script, a repo or your shell
    history. Check that no `NETRC` variable overrides the file: `echo $NETRC` must print an empty line.
-3. Create a venv under your home folder (not the home root `~/.venv`, not the system Python):
+3. Create the shared venv (not the home root `~/.venv`, not the system Python). The path below is the
+   owner's layout; it is an example, use any absolute path you prefer:
 
    ```sh
-   uv venv --python 3.14+gil ~/tesserae-venv
-   source ~/tesserae-venv/bin/activate
+   uv venv --python 3.14+gil /home/phil/Projects/pyDev/pyEnvs/tesserae-venv
+   source /home/phil/Projects/pyDev/pyEnvs/tesserae-venv/bin/activate
    ```
 
    `3.14+gil` asks for the normal build; plain `3.14` may pick the free-threaded one.
@@ -93,7 +94,7 @@ uv pip install --reinstall --default-index https://pypi.org/simple "tesserae-uti
 ```
 
 Use the version you want. To remove the venv completely, use its absolute path, for example
-`rm -rf /home/YOU/tesserae-venv` (check the path first with `echo ~/tesserae-venv`).
+`rm -rf -- /home/phil/Projects/pyDev/pyEnvs/tesserae-venv` (the example path above; check it with `ls /home/phil/Projects/pyDev/pyEnvs/tesserae-venv/bin/python` first).
 
 ## Troubleshooting
 
